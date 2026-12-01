@@ -126,11 +126,11 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-3xl">🐷</span>
               <div>
-                <h1 className="text-xl font-extrabold leading-tight">Sunga Pig Farm</h1>
+                <h1 className="text-xl font-extrabold leading-tight">EAGLESTAR FAMILY FARM</h1>
                 <p className="text-xs text-green-200">Management System • Kenya 🇰🇪</p>
               </div>
             </div>
-            <p className="mt-3 text-sm text-green-100">21 pigs • 14 pens • 32 kg feed/day — sign in to continue.</p>
+            <p className="mt-Welcome.</p>
           </div>
           <form onSubmit={login} className="space-y-3 px-6 py-6">
             <label className="block"><span className="mb-1 block text-xs font-bold uppercase text-slate-500">Username</span>
@@ -140,10 +140,7 @@ export default function Home() {
             {loginErr && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginErr}</p>}
             <button disabled={logging} className="w-full rounded-xl bg-green-700 py-3 text-sm font-extrabold text-white hover:bg-green-800 disabled:opacity-60">{logging ? "Signing in…" : "🔓 Sign in"}</button>
             <div className="rounded-2xl bg-slate-50 p-3 text-xs text-slate-600">
-              <p className="font-extrabold text-slate-700">Demo accounts</p>
-              <p>👑 admin / admin123 — full access</p>
-              <p>🧑‍🌾 manager / manager123 — farm operations</p>
-              <p>👷 worker / worker123 — daily tasks</p>
+              
             </div>
           </form>
         </div>
