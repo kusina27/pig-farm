@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sunga Pig Farm — Management System",
+  title: "EAGLESTAR FAMILY FARM",
   description: "Simple cloud-based pig farm management for a commercial farm in Kenya. Livestock, feeding, housing, records and reports.",
 };
 
