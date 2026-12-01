@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --forest: #14532d;
+  --forest-dark: #0c3a20;
+  --forest-light: #dcfce7;
+}
+
+body {
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+.scroll-thin::-webkit-scrollbar { height: 6px; width: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: #bbf7d0; border-radius: 8px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.anim-fade-up { animation: fadeUp 0.35s ease both; }
+
+input, select, textarea { outline: none; }
+input:focus, select:focus, textarea:focus {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+}
+
+@media print {
+  .no-print { display: none !important; }
+  .print-full { width: 100% !important; max-width: none !important; }
+}
