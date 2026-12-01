@@ -100,7 +100,7 @@ export default function Home() {
       <main className="grid min-h-screen place-items-center bg-green-950 px-4">
         <div className="text-center text-white">
           <div className="text-5xl">🐷</div>
-          <p className="mt-3 font-bold">Loading Eaglestar Family Farm…</p>
+          <p className="mt-3 font-bold">Loading EAGLESTAR FARM…</p>
         </div>
       </main>
     );
@@ -113,7 +113,7 @@ export default function Home() {
             <div className="flex items-center gap-3">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 text-3xl">🐷</span>
               <div>
-                <h1 className="text-xl font-extrabold leading-tight">EAGLESTAR FAMILY FARM</h1>
+                <h1 className="text-xl font-extrabold leading-tight">EAGLESTAR FARM</h1>
                 <p className="text-xs text-green-200">Management System • Kenya 🇰🇪</p>
               </div>
             </div>
@@ -136,7 +136,7 @@ export default function Home() {
       {/* mobile top bar */}
       <div className="sticky top-0 z-30 flex items-center justify-between bg-green-900 px-4 py-3 text-white lg:hidden">
         <button onClick={() => setSidebar(true)} className="rounded-xl bg-white/15 px-3 py-2 font-bold">☰ Menu</button>
-        <span className="font-extrabold">🐷 Sunga Pig Farm</span>
+        <span className="font-extrabold">🐷 EAGLESTAR FARM</span>
         <button onClick={logout} className="rounded-xl bg-white/15 px-3 py-2 text-xs font-bold">Logout</button>
       </div>
       {/* sidebar */}
@@ -144,7 +144,7 @@ export default function Home() {
         <div className="flex items-center justify-between px-5 pb-4 pt-6">
           <div className="flex items-center gap-2.5">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-green-700 text-2xl">🐷</span>
-            <div><p className="font-extrabold leading-tight">Sunga Farm</p><p className="text-[11px] text-green-300">Pig Management • KE</p></div>
+            <div><p className="font-extrabold leading-tight">EAGLESTAR FARM</p><p className="text-[11px] text-green-300">Pig Management • KE</p></div>
           </div>
           <button className="lg:hidden rounded-lg bg-white/10 px-2.5 py-1.5" onClick={() => setSidebar(false)}>✕</button>
         </div>
@@ -184,7 +184,7 @@ export default function Home() {
           {tab === "reports" && (me.role === "admin" || me.role === "manager" ? <Reports pigs={pigs} pens={pens} feed={feed} farm={farm} /> : <p>Not allowed.</p>)}
           {tab === "users" && (me.role === "admin" ? <Users users={users} reload={loadAll} /> : <p>Not allowed.</p>)}
           {tab === "settings" && (me.role !== "worker" ? <Settings feedSettings={feedSettings} user={me} reload={loadAll} /> : <p>Not allowed.</p>)}
-          <footer className="mt-8 border-t border-slate-200 pt-4 text-center text-xs text-slate-400">🐷 Sunga Pig Farm Management • Kenya • All records stored permanently in PostgreSQL • Works on phone, tablet & computer</footer>
+          <footer className="mt-8 border-t border-slate-200 pt-4 text-center text-xs text-slate-400">🐷 EAGLESTAR FARM Management • Kenya • All records stored permanently in PostgreSQL • Works on phone, tablet & computer</footer>
         </div>
       </main>
     </div>
