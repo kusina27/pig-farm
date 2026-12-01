@@ -8,9 +8,7 @@ import Records, { type FarmRec } from "@/components/Records";
 import Reports from "@/components/Reports";
 import Users, { type AppUser } from "@/components/Users";
 import Settings from "@/components/Settings";
-
 type Me = { id: number; username: string; fullName: string; role: string };
-
 const NAV = [
   { id: "dashboard", label: "Dashboard", icon: "📊", roles: ["admin", "manager", "worker"] },
   { id: "livestock", label: "Livestock", icon: "🐖", roles: ["admin", "manager", "worker"] },
@@ -21,13 +19,11 @@ const NAV = [
   { id: "users", label: "Users", icon: "👥", roles: ["admin"] },
   { id: "settings", label: "Settings", icon: "⚙️", roles: ["admin", "manager"] },
 ];
-
 export default function Home() {
   const [me, setMe] = useState<Me | null>(null);
   const [checking, setChecking] = useState(true);
   const [tab, setTab] = useState("dashboard");
   const [sidebar, setSidebar] = useState(false);
-
   const [dash, setDash] = useState<DashData | null>(null);
   const [pigs, setPigs] = useState<Pig[]>([]);
   const [pens, setPens] = useState<PenFull[]>([]);
@@ -35,13 +31,11 @@ export default function Home() {
   const [feedSettings, setFeedSettings] = useState<FeedSettings | null>(null);
   const [farm, setFarm] = useState<FarmRec[]>([]);
   const [users, setUsers] = useState<AppUser[]>([]);
-
   // login form
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loginErr, setLoginErr] = useState("");
   const [logging, setLogging] = useState(false);
-
   const loadAll = useCallback(async () => {
     try {
       const [d, pg, pn, fr, fs, fm] = await Promise.all([
@@ -63,7 +57,6 @@ export default function Home() {
       if (u) setUsers(u.users ?? []);
     } catch { /* offline */ }
   }, []);
-
   useEffect(() => {
     (async () => {
       // ensure seed on first run, then check session
@@ -75,14 +68,12 @@ export default function Home() {
       if (j.user) loadAll();
     })();
   }, [loadAll]);
-
   useEffect(() => {
     if (!me) return;
     loadAll();
     const t = setInterval(loadAll, 20000); // live-ish refresh for multi-user
     return () => clearInterval(t);
   }, [me, loadAll]);
-
   async function login(e: React.FormEvent) {
     e.preventDefault();
     setLogging(true); setLoginErr("");
@@ -93,31 +84,27 @@ export default function Home() {
     setMe(j.user);
     loadAll();
   }
-
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setMe(null);
     setDash(null);
   }
-
   const canSee = (id: string) => {
     const n = NAV.find((x) => x.id === id);
     return n && me && n.roles.includes(me.role);
   };
   const canEditLivestock = me?.role === "admin" || me?.role === "manager";
   const visibleNav = NAV.filter((n) => me && n.roles.includes(me.role));
-
   if (checking) {
     return (
       <main className="grid min-h-screen place-items-center bg-green-950 px-4">
         <div className="text-center text-white">
           <div className="text-5xl">🐷</div>
-          <p className="mt-3 font-bold">Loading Sunga Pig Farm…</p>
+          <p className="mt-3 font-bold">Loading Eaglestar Family Farm…</p>
         </div>
       </main>
     );
   }
-
   if (!me) {
     return (
       <main className="grid min-h-screen place-items-center bg-gradient-to-br from-green-950 via-green-900 to-emerald-800 px-4 py-10">
@@ -130,7 +117,6 @@ export default function Home() {
                 <p className="text-xs text-green-200">Management System • Kenya 🇰🇪</p>
               </div>
             </div>
-            <p className="mt-Welcome.</p>"
           </div>
           <form onSubmit={login} className="space-y-3 px-6 py-6">
             <label className="block"><span className="mb-1 block text-xs font-bold uppercase text-slate-500">Username</span>
@@ -139,17 +125,12 @@ export default function Home() {
               <input type="password" className="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••" required autoComplete="current-password" /></label>
             {loginErr && <p className="rounded-xl bg-red-50 px-3 py-2 text-sm font-bold text-red-700">{loginErr}</p>}
             <button disabled={logging} className="w-full rounded-xl bg-green-700 py-3 text-sm font-extrabold text-white hover:bg-green-800 disabled:opacity-60">{logging ? "Signing in…" : "🔓 Sign in"}</button>
-            <div className="rounded-2xl bg-slate-50 p-3 text-xs text-slate-600">
-              
-            </div>
           </form>
         </div>
       </main>
     );
   }
-
   if (!canSee(tab)) setTab("dashboard");
-
   return (
     <div className="min-h-screen lg:flex">
       {/* mobile top bar */}
@@ -158,7 +139,6 @@ export default function Home() {
         <span className="font-extrabold">🐷 Sunga Pig Farm</span>
         <button onClick={logout} className="rounded-xl bg-white/15 px-3 py-2 text-xs font-bold">Logout</button>
       </div>
-
       {/* sidebar */}
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-green-950 text-white transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${sidebar ? "translate-x-0" : "-translate-x-full"}`}>
         <div className="flex items-center justify-between px-5 pb-4 pt-6">
@@ -185,7 +165,6 @@ export default function Home() {
         </div>
       </aside>
       {sidebar && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setSidebar(false)} />}
-
       <main className="min-w-0 flex-1">
         <header className="no-print sticky top-0 z-20 hidden border-b border-slate-200/70 bg-white/85 backdrop-blur lg:block">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5">
