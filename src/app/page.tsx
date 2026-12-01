@@ -130,7 +130,7 @@ export default function Home() {
                 <p className="text-xs text-green-200">Management System • Kenya 🇰🇪</p>
               </div>
             </div>
-            <p className="mt-Welcome.</p>
+            <p className="mt-Welcome.</p>"
           </div>
           <form onSubmit={login} className="space-y-3 px-6 py-6">
             <label className="block"><span className="mb-1 block text-xs font-bold uppercase text-slate-500">Username</span>
